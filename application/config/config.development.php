@@ -73,6 +73,11 @@ return array(
      * The currently used Captcha generator (https://github.com/Gregwar/Captcha) also runs without giving a size,
      * so feel free to use ->build(); inside CaptchaModel.
      */
+    /**
+     * Captcha on/off. false = captcha hidden in register + password reset forms and not checked.
+     * Set back to true to turn it on again (nothing else was removed).
+     */
+    'CAPTCHA_ENABLED' => false,
     'CAPTCHA_WIDTH' => 359,
     'CAPTCHA_HEIGHT' => 100,
     /**

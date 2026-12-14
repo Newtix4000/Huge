@@ -37,7 +37,12 @@ class CaptchaModel
      */
     public static function checkCaptcha($captcha)
     {
-        if (Session::get('captcha') && ($captcha == Session::get('captcha'))) {
+        // captcha switched off in config: always pass
+        if (!Config::get('CAPTCHA_ENABLED')) {
+            return true;
+        }
+
+        if (Session::get('captcha') &&($captcha == Session::get('captcha'))) {
             return true;
         }
 
