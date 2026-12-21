@@ -20,12 +20,16 @@ class AdminController extends Controller
     public function index()
     {
         $this->View->render('admin/index', array(
-                'users' => UserModel::getPublicProfilesOfAllUsers())
+                'users' => UserModel::getPublicProfilesOfAllUsers(),
+                'groups' => UserModel::getAllGroups())
         );
     }
 
     public function actionAccountSettings()
     {
+        // change the group of the user (select box in the admin view)
+        AdminModel::setUserGroup(Request::post('user_account_type'), Request::post('user_id'));
+
         AdminModel::setAccountSuspensionAndDeletionStatus(
             Request::post('suspension'), Request::post('softDelete'), Request::post('user_id')
         );

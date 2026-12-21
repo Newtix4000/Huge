@@ -46,6 +46,34 @@ class AdminModel
     }
 
     /**
+     * Changes the group (user_account_type) of a user
+     *
+     * @param $groupId
+     * @param $userId
+     */
+    public static function setUserGroup($groupId, $userId)
+    {
+        // admin can not change his own group, otherwise he could lock himself out
+        if ($userId == Session::get('user_id')) {
+            return false;
+        }
+
+        $database = DatabaseFactory::getFactory()->getConnection();
+
+        $query = $database->prepare("UPDATE users SET user_account_type = :user_account_type WHERE user_id = :user_id LIMIT 1");
+        $query->execute(array(
+                ':user_account_type' => $groupId,
+                ':user_id' => $userId
+        ));
+
+        if ($query->rowCount() == 1) {
+            Session::add('feedback_positive', Text::get('FEEDBACK_USER_GROUP_CHANGED'));
+            return true;
+        }
+        return false;
+    }
+
+    /**
      * Simply write the deletion and suspension info for the user into the database, also puts feedback into session
      *
      * @param $userId
